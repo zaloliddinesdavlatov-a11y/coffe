@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ kino.nomi }}</title>
+    <style>
+        .container {
+            width: 70%;
+            margin: auto;
+            margin-top: 40px;
+            border: 2px solid black;
+            padding: 20px;
+        }
+        img {
+            width: 300px;
+            border-radius: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <img src="{{ kino.rasm.url }}" alt="{{ kino.nomi }}">
+
+    <h2>{{ kino.nomi }}</h2>
+
+    <p><b>Direktor:</b> {{ kino.direktor }}</p>
+    <p><b>Yil:</b> {{ kino.chiqarilgan_yil }}</p>
+    <p><b>Janr:</b> {{ kino.janr }}</p>
+    <p><b>Reyting:</b> {{ kino.reyting }}</p>
+    <p>{{ kino.tavsif }}</p>
+
+    <hr>
+
+    <video width="600" controls>
+        <source src="{{ kino.video.url }}" type="video/mp4">
+        Brauzeringiz video qo‘llab-quvvatlamaydi.
+    </video>
+</div>
+
+</body>
+</html>

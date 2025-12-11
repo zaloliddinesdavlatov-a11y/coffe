@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Kinolar</title>
+    <style>
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            width: 70%;
+            margin: auto;
+            margin-top: 40px;
+        }
+        .card {
+            padding: 10px;
+            border: 2px solid black;
+            border-radius: 20px;
+            text-align: center;
+        }
+        .card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<h1 style="text-align:center">Kinolar</h1>
+
+<div class="grid">
+    {% for kino in kinolar %}
+    <a href="{% url 'kino_detail' kino.pk %}" style="text-decoration:none; color:black;">
+        <div class="card">
+            <img src="{{ kino.rasm.url }}" alt="{{ kino.nomi }}">
+            <p>{{ kino.nomi }}</p>
+        </div>
+    </a>
+    {% endfor %}
+</div>
+
+</body>
+</html>
